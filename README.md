@@ -54,6 +54,10 @@ Después del despliegue añadí un registro de peticiones para ver qué tráfico
 
 [Diagrama editable en draw.io](docs/arquitectura-runoff.drawio)
 
+![Despliegue de producción de RUNOFF en Cloudflare Pages desde la rama main](assets/05-despliegue-cloudflare-pages.jpg)
+
+*Cloudflare Pages despliega automáticamente desde la rama `main`.*
+
 | Capa | Implementación | Qué se incluye aquí |
 |---|---|---|
 | **Interfaz** | HTML, CSS y JavaScript | El editor interpreta los comandos y genera la vista previa en el navegador. |
@@ -70,7 +74,7 @@ El backend real, la configuración privada y los registros de producción no for
 | **Más de 600 peticiones en seis días** | Es un recuento de peticiones, no de personas ni de visitas únicas. |
 | **Ráfagas buscando archivos de configuración** | La misma clase de archivo aparecía solicitada en varias rutas. Solicitar una ruta no demuestra que existiera el archivo ni que se hubiera expuesto. |
 
-La primera captura del [caso técnico](docs/caso-tecnico.md) muestra los registros almacenados en KV; la segunda, una ráfaga de peticiones. Las IPs están ocultas en ambas. El caso también está contado en la [publicación de LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7512772980796612608/).
+El [caso técnico](docs/caso-tecnico.md) muestra la vinculación a Workers KV, un extracto del registro y una ráfaga de peticiones. Las IP están ocultas en ambas capturas de registros. El caso también está contado en la [publicación de LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7512772980796612608/).
 
 ## Estructura del repositorio
 
