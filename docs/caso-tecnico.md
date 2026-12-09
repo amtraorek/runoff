@@ -30,6 +30,12 @@ La vinculación `IP_LOGS` conecta la función de Pages con el almacén de petici
 
 [Publicación con el caso original](https://www.linkedin.com/feed/update/urn:li:activity:7512772980796612608/)
 
+## Tráfico HTTP en Cloudflare
+
+Del 17 al 19 de noviembre de 2026 (GMT+1), Cloudflare mostró 30 solicitudes HTTP estimadas para `runoff.pages.dev`. Es una medición de otro periodo y no forma parte del recuento de más de 600 peticiones de octubre.
+
+![Gráfica de tráfico HTTP de RUNOFF en Cloudflare, del 17 al 19 de noviembre](../assets/06-trafico-http-cloudflare.jpg)
+
 ## Ejemplos reproducibles
 
 Los archivos de `examples/cloudflare/` muestran la instrumentación y la consulta con un almacén ficticio. No consultan Cloudflare ni usan el código, los registros o las credenciales de producción.

@@ -76,6 +76,8 @@ El backend real, la configuración privada y los registros de producción no for
 
 El [caso técnico](docs/caso-tecnico.md) muestra la vinculación a Workers KV, un extracto del registro y una ráfaga de peticiones. Las IP están ocultas en ambas capturas de registros. El caso también está contado en la [publicación de LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7512772980796612608/).
 
+[Ver la captura de tráfico HTTP en Cloudflare](docs/caso-tecnico.md#tr%C3%A1fico-http-en-cloudflare) (17–19 de noviembre de 2026, periodo independiente del caso de octubre).
+
 ## Estructura del repositorio
 
 ```text
