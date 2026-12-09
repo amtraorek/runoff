@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTSS RUNOFF - MIT 1964 (Amadou Traore & Nadir Fathallah)</title>
+    <!-- Favicon terminal retro en SVG data URI -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23030803%22/><text x=%223%22 y=%2223%22 fill=%22%23e65300%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2220%22>&gt;_</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #d4d4d4;
+            --bg-editor: #ffffff;
+            --bg-preview: #d4d4d4;
+            --text-main: #1e1e1e;
+            --top-bar: #e8e8e8;
+            --top-text: #333333;
+            --activity-bar: #f3f3f3;
+            --activity-icon: #333333;
+            --activity-hover: #000000;
+            --tab-bg: #d4d4d4;
+            --tab-active: #ffffff;
+            --border-color: #b5b5b5;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 18px;
+            user-select: none;
+        }
+        textarea {
+            caret-color: #e65300;
+            background-color: var(--bg-editor) !important;
+            color: var(--text-main) !important;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 18px;
+            user-select: text;
+        }
+        #preview {
+            background-color: var(--bg-preview) !important;
+            color: var(--text-main) !important;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            font-size: 18px;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e65300; border-radius: 0px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cc4a00; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <!-- VS Code Top Title & Menu Bar -->
+    <div id="topBar" class="relative bg-[#e8e8e8] text-[#333333] h-9 px-3 flex items-center justify-between text-xs select-none border-b-2 border-[#014187]" style="background-color: var(--top-bar); color: var(--top-text);">
+        <div class="flex items-center space-x-3 z-10">
+            <div class="bg-[#e65300] text-white font-bold px-2 py-0.5 rounded text-xs">R</div>
+            <div class="hidden sm:flex items-center space-x-3 text-[13px]">
+                <span class="hover:opacity-75 cursor-pointer">File</span>
+                <span class="hover:opacity-75 cursor-pointer">Edit</span>
+                <span class="hover:opacity-75 cursor-pointer">Selection</span>
+                <span class="hover:opacity-75 cursor-pointer">View</span>
+                <span class="hover:opacity-75 cursor-pointer">Go</span>
+                <span class="hover:opacity-75 cursor-pointer">Run</span>
+                <span class="hover:opacity-75 cursor-pointer">Terminal</span>
+                <span onclick="insertHelpCommand()" class="text-[#e65300] font-bold hover:underline cursor-pointer">Help</span>
+            </div>
+        </div>
+        <div class="absolute left-1/2 transform -translate-x-1/2 font-bold tracking-wider text-xs opacity-90 pointer-events-none">
+            CTSS RUNOFF - MIT 1964
+        </div>
+        <div class="flex items-center space-x-3 text-sm z-10">
+            <div class="flex items-center space-x-2 text-base text-gray-500">
+                <i class="fa-solid fa-window-minimize hover:text-black cursor-pointer"></i>
+                <i class="fa-solid fa-window-maximize hover:text-black cursor-pointer"></i>
+                <i class="fa-solid fa-xmark hover:text-red-500 cursor-pointer"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main IDE Body with Activity Bar & Split -->
+    <div class="flex-1 flex overflow-hidden">
+        
+        <!-- Activity Bar (Left Sidebar - spans full height below top menu bar) -->
+        <div class="w-12 bg-[#f3f3f3] flex flex-col justify-between items-center py-3 select-none text-[#333333]" style="background-color: var(--activity-bar);">
+            <div class="flex flex-col items-center space-y-5 text-lg">
+                <div class="relative cursor-pointer py-1">
+                    <i class="fa-regular fa-file-lines text-black border-l-2 border-[#e65300] pl-2 -ml-2 text-xl" title="Explorer"></i>
+                    <span class="absolute bottom-1 right-0 w-2.5 h-2.5 bg-blue-600 rounded-full"></span>
+                </div>
+                <i class="fa-solid fa-magnifying-glass hover:text-black cursor-pointer py-1" title="Search"></i>
+                <i class="fa-solid fa-play hover:text-black cursor-pointer py-1" title="Run / Live"></i>
+                <i class="fa-solid fa-grip hover:text-black cursor-pointer py-1" title="Extensions"></i>
+            </div>
+            <div class="flex flex-col items-center space-y-4 text-lg">
+                <i class="fa-regular fa-user hover:text-black cursor-pointer py-1" title="User"></i>
+                <i class="fa-solid fa-gear hover:text-black cursor-pointer py-1" title="Settings"></i>
+            </div>
+        </div>
+
+        <!-- Right Side: Tab Bar + Editor & Preview -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            
+            <!-- Tab Bar -->
+            <div class="flex items-center bg-[#d4d4d4] border-b border-[#b5b5b5] text-xs select-none" style="background-color: var(--bg-main); border-color: var(--border-color);">
+                <div class="flex items-center bg-white px-4 py-2 border-t-2 border-[#e65300] space-x-3 cursor-pointer text-sm font-semibold" style="background-color: var(--tab-active); color: var(--text-main);">
+                    <i class="fa-regular fa-file-lines text-[#e65300]"></i>
+                    <span>Demo</span>
+                    <i class="fa-solid fa-xmark hover:text-red-500 ml-2"></i>
+                </div>
+                <div class="px-4 py-2 text-gray-500 hover:bg-black/5 cursor-pointer flex items-center space-x-2 text-sm">
+                    <span>+</span>
+                </div>
+            </div>
+
+            <!-- Main Editor & Preview Grid -->
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 overflow-hidden border-b-2 border-[#e65300]">
+                
+                <!-- Editor (1960s Teletype Input) -->
+                <div class="flex flex-col border-r border-[#b5b5b5] overflow-hidden" style="border-color: var(--border-color);">
+                    <div class="px-5 py-2 border-b border-[#b5b5b5] text-sm text-[#e65300] flex justify-between items-center font-bold uppercase tracking-wider" style="background-color: var(--top-bar); border-color: var(--border-color);">
+                        <span>INPUT MODE (TYPSET)</span>
+                        <span id="wordCount" class="opacity-75">0 paraules</span>
+                    </div>
+                    <textarea id="editor" class="flex-1 p-6 resize-none outline-none overflow-y-auto" placeholder="Escriu 'help' o '-help' per mostrar la guia directament a la terminal... — Creat per Amadou Traore i Nadir Fathallah"></textarea>
+                </div>
+
+                <!-- Preview (1960s Type-out Output) -->
+                <div class="flex flex-col">
+                    <div class="px-5 py-2 border-b border-[#b5b5b5] text-sm text-[#e65300] flex justify-between items-center font-bold uppercase tracking-wider" style="background-color: var(--top-bar); border-color: var(--border-color);">
+                        <span>RUNOFF TYPE-OUT OUTPUT (TERMINAL)</span>
+                        <span class="animate-pulse text-[#e65300]">● LIVE</span>
+                    </div>
+                    <div id="preview" class="flex-1 p-8 overflow-y-auto space-y-4">
+                        <!-- Live output -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Web URL Banner -->
+    <div class="bg-[#222222] border-t-2 border-[#e65300] py-2 px-6 flex items-center justify-center space-x-3 text-base md:text-lg select-none">
+        <span class="text-[#e65300] font-bold tracking-wider">[ RUTA WEB:</span>
+        <a href="https://runoff.pages.dev" target="_blank" class="text-white hover:underline font-extrabold tracking-wide underline decoration-[#e65300] decoration-2">runoff.pages.dev</a>
+        <span class="text-[#e65300] font-bold tracking-wider">]</span>
+    </div>
+
+    <!-- 1960s System Footer -->
+    <footer class="bg-[#222222] text-[#ffffff] h-7 px-6 flex items-center justify-between text-xs select-none border-t border-[#e65300]">
+        <div class="text-[#e65300] font-bold">R 14.32 • Autors: Amadou Traore | Nadir Fathallah</div>
+        <div id="status" class="text-[#e65300] font-bold">MODE PROTEGIT - 1964</div>
+    </footer>
+
+    <!-- Script Protegit i Ofuscat amb Help a la Terminal -->
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) || 
+                (e.ctrlKey && e.key === 'U') ||
+                (e.ctrlKey && e.key === 'S')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        const _0x4f2a = ["getElementById", "value", "trim", "split", "textContent", "length", "createElement", "innerHTML", "match", "toLowerCase", "addEventListener"];
+        const editor = document[_0x4f2a[0]]('editor');
+        const preview = document[_0x4f2a[0]]('preview');
+        const wordCount = document[_0x4f2a[0]]('wordCount');
+
+        editor[_0x4f2a[1]] = "";
+
+        const helpTextHTML = `
+            <div class="border-2 border-[#e65300] p-4 my-2 bg-inherit">
+                <div class="font-bold text-lg mb-2 uppercase text-[#e65300]">=== MANUAL DE COMANDES RUNOFF (CTSS 1964) ===</div>
+                <div class="text-xs mb-3 opacity-90">Autors: Amadou Traore & Nadir Fathallah</div>
+                <div class="space-y-2 text-sm font-mono">
+                    <div><strong>.TITLE / .TI [text]</strong> — Títol principal del document</div>
+                    <div><strong>.SUBTITLE / .SU [text]</strong> — Subtítol del document</div>
+                    <div><strong>.CHAPTER / .C [text]</strong> — Inici de capítol</div>
+                    <div><strong>.APPENDIX / .AP [text]</strong> — Apèndix del document</div>
+                    <div><strong>.SECTION / .SE [text]</strong> — Secció principal</div>
+                    <div><strong>.SUBSECTION / .SS [text]</strong> — Subsecció</div>
+                    <div><strong>.PARAGRAPH / .P</strong> — Salt i sagnat de paràgraf</div>
+                    <div><strong>.NOTE / .NO [text]</strong> — Caixa de nota informativa</div>
+                    <div><strong>.ALERT [text]</strong> — Caixa d'alerta o avís</div>
+                    <div><strong>.ITEM [text]</strong> — Element de llista</div>
+                    <div><strong>.CENTER / .CE [text]</strong> — Centra el text a la línia</div>
+                    <div><strong>.PAGE / .PG</strong> — Salt de pàgina</div>
+                    <div><strong>.BREAK / .BR</strong> — Salt de línia forçat</div>
+                </div>
+                <div class="mt-4 text-xs opacity-80 text-[#e65300]">--- Escriu qualsevol altra comanda per continuar ---</div>
+            </div>
+        `;
+
+        function render() {
+            let text = editor[_0x4f2a[1]];
+
+            if (text.toLowerCase().includes('help') || text.toLowerCase().includes('-help') || text.toLowerCase().includes('.help')) {
+                preview[_0x4f2a[7] || 'innerHTML'] = helpTextHTML;
+                wordCount[_0x4f2a[4]] = "Ajuda activa";
+                return;
+            }
+
+            const words = text[_0x4f2a[2]]() ? text[_0x4f2a[2]]()[_0x4f2a[3]](/\s+/) [_0x4f2a[5]] : 0;
+            wordCount[_0x4f2a[4]] = words + " paraules";
+
+            const lines = text[_0x4f2a[3]]('\n');
+            let html = '';
+
+            for (let line of lines) {
+                let trimmed = line[_0x4f2a[2]]();
+
+                if (trimmed === '') {
+                    html += '<div class="h-3"></div>';
+                    continue;
+                }
+
+                let escaped = trimmed
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+
+                const match = escaped[_0x4f2a[8] || 'match'](/^\.([a-zA-Z]+)(?:\s+(.+))?$/);
+
+                if (match) {
+                    const cmd = match[1][_0x4f2a[9]]();
+                    const arg = match[2] || '';
+
+                    if (cmd === 'title' || cmd === 'ti') {
+                        html += '<div class="font-bold text-2xl border-b-2 border-[#e65300] pb-2 mt-5 text-[#e65300]">=== ' + arg + ' ===</div>';
+                    } else if (cmd === 'subtitle' || cmd === 'su') {
+                        html += '<div class="font-semibold text-xl mt-3 text-[#e65300]">--- ' + arg + ' ---</div>';
+                    } else if (cmd === 'chapter' || cmd === 'c') {
+                        html += '<div class="font-bold text-lg mt-6 text-[#e65300]">[ CAPÍTOL: ' + arg + ' ]</div>';
+                    } else if (cmd === 'appendix' || cmd === 'ap') {
+                        html += '<div class="font-bold text-lg mt-6 text-[#e65300]">[ APÈNDIX: ' + arg + ' ]</div>';
+                    } else if (cmd === 'section' || cmd === 'se') {
+                        html += '<div class="font-bold text-lg mt-5 underline text-[#e65300]">' + arg + '</div>';
+                    } else if (cmd === 'subsection' || cmd === 'ss') {
+                        html += '<div class="font-medium text-base mt-3">' + arg + '</div>';
+                    } else if (cmd === 'note' || cmd === 'no') {
+                        html += '<div class="p-4 my-3 bg-black/5 border-l-4 border-[#e65300] text-base">[NOTA] ' + arg + '</div>';
+                    } else if (cmd === 'alert') {
+                        html += '<div class="p-4 my-3 bg-red-500/10 border-l-4 border-red-500 text-red-500 text-base">[AVÍS] ' + arg + '</div>';
+                    } else if (cmd === 'item') {
+                        html += '<div class="ml-6 text-[#e65300] text-base">* ' + arg + '</div>';
+                    } else if (cmd === 'center' || cmd === 'ce') {
+                        html += '<div class="text-center text-[#e65300] my-3 text-base">' + arg + '</div>';
+                    } else if (cmd === 'paragraph' || cmd === 'p') {
+                        html += '<div class="indent-8 my-3 text-base">' + arg + '</div>';
+                    } else if (cmd === 'page' || cmd === 'pg') {
+                        html += '<div class="my-6 text-center text-[#e65300] opacity-60 text-base">[---------------- PAGE BREAK ----------------]</div>';
+                    } else if (cmd === 'break' || cmd === 'br') {
+                        html += '<div class="my-4 border-b border-dashed border-[#e65300]"></div>';
+                    } else if (cmd === 'skip' || cmd === 'sk') {
+                        html += '<div class="h-8"></div>';
+                    } else {
+                        html += '<div class="text-base">' + escaped + '</div>';
+                    }
+                } else {
+                    html += '<div class="text-base">' + escaped + '</div>';
+                }
+            }
+
+            preview.innerHTML = html;
+        }
+
+        render();
+        editor.addEventListener('input', render);
+        editor.addEventListener('keyup', render);
+        editor.addEventListener('paste', render);
+
+        function insertHelpCommand() {
+            editor.value = "help";
+            render();
+            editor.focus();
+        }
+
+        function clearEditor() {
+            editor.value = '';
+            render();
+        }
+    </script>
+</body>
+</html>

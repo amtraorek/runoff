@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="540" viewBox="0 0 1140 540" role="img" aria-labelledby="t d">
+<title id="t">Arquitectura de RUNOFF</title><desc id="d">GitHub despliega la demo en Cloudflare Pages. Las peticiones se registran con Pages Functions en Workers KV y la consulta de administración protegida lee los registros.</desc>
+<defs><marker id="aBD570F" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#BD570F"/></marker><marker id="a202020" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#202020"/></marker><marker id="a277C76" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#277C76"/></marker><marker id="a39659C" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4 0 8Z" fill="#39659C"/></marker></defs>
+<g font-family="Tahoma, Verdana, sans-serif">
+<rect x="1" y="1" width="1138" height="538" rx="0" fill="#FFFFFF" stroke="#D0D0D0"/>
+<rect x="29" y="24" width="380" height="82" rx="0" fill="#FFFFFF" stroke="#888888"/>
+<rect x="840" y="24" width="270" height="82" rx="0" fill="#FFFFFF" stroke="#888888"/>
+<rect x="29" y="129" width="231" height="157" rx="0" fill="#FFE6CC" stroke="#FFB570"/>
+<rect x="295" y="129" width="815" height="157" rx="0" fill="#DAE8FC" stroke="#6C8EBF"/>
+<rect x="295" y="324" width="815" height="162" rx="0" fill="#D5E8D4" stroke="#82B366"/>
+<rect x="47" y="172" width="196" height="92" rx="0" fill="#FFFFFF" stroke="#5D6670"/>
+<rect x="59" y="237" width="172" height="19" rx="0" fill="#202020" stroke="none"/>
+<rect x="315" y="172" width="232" height="92" rx="0" fill="#FFFFFF" stroke="#5D6670"/>
+<rect x="327" y="237" width="208" height="19" rx="0" fill="#202020" stroke="none"/>
+<rect x="664" y="172" width="298" height="92" rx="0" fill="#FFFFFF" stroke="#5D6670"/>
+<rect x="315" y="370" width="232" height="94" rx="0" fill="#FFFFFF" stroke="#5D6670"/>
+<rect x="654" y="370" width="172" height="94" rx="0" fill="#FFFFFF" stroke="#5D6670"/>
+<rect x="907" y="370" width="183" height="94" rx="0" fill="#FFFFFF" stroke="#5D6670"/>
+<rect x="919" y="435" width="159" height="19" rx="0" fill="#202020" stroke="none"/>
+<path d="M243 218L315 218" fill="none" stroke="#BD570F" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aBD570F)"/><text x="279" y="204" text-anchor="middle" fill="#BD570F" font-size="12" font-weight="700">Auto</text>
+<path d="M547 218L664 218" fill="none" stroke="#202020" stroke-width="2" marker-end="url(#a202020)"/><text x="605.5" y="204" text-anchor="middle" fill="#202020" font-size="12" font-weight="700">Sirve la web</text>
+<path d="M431 264L431 370" fill="none" stroke="#202020" stroke-width="2" marker-end="url(#a202020)"/><text x="512" y="317" text-anchor="middle" fill="#202020" font-size="12" font-weight="700">Peticiones HTTP</text>
+<path d="M547 417L654 417" fill="none" stroke="#277C76" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a277C76)"/><text x="600.5" y="403" text-anchor="middle" fill="#277C76" font-size="12" font-weight="700">Guarda</text>
+<path d="M907 417L826 417" fill="none" stroke="#39659C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a39659C)"/><text x="866.5" y="403" text-anchor="middle" fill="#39659C" font-size="12" font-weight="700">Lee</text>
+<path d="M855 63L888 63" fill="none" stroke="#202020" stroke-width="2" marker-end="url(#a202020)"/>
+<path d="M981 63L1014 63" fill="none" stroke="#BD570F" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#aBD570F)"/>
+<path d="M855 86L888 86" fill="none" stroke="#277C76" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a277C76)"/>
+<path d="M981 86L1014 86" fill="none" stroke="#39659C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a39659C)"/>
+<svg x="59" y="186" width="31" height="31" viewBox="0 0 32 32"><g fill="none" stroke="#56546A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25V7m0 12c0-6 14-4 14-12"/><circle cx="7" cy="5" r="2.5"/><circle cx="7" cy="26" r="2.5"/><circle cx="21" cy="5" r="2.5"/></g></svg>
+<svg x="327" y="186" width="31" height="31" viewBox="0 0 32 32"><g fill="none" stroke="#B75010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24a5 5 0 0 1-1-10 7 7 0 0 1 13-2 6 6 0 1 1 1 12Z"/></g></svg>
+<svg x="676" y="186" width="31" height="31" viewBox="0 0 32 32"><g fill="none" stroke="#345F8D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="25" height="19" rx="2"/><path d="M3 11h25m-19 6 3 2-3 2m6 0h6"/></g></svg>
+<svg x="327" y="384" width="31" height="31" viewBox="0 0 32 32"><g fill="none" stroke="#427438" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8 6 16l7 8m5-16 7 8-7 8"/></g></svg>
+<svg x="666" y="384" width="31" height="31" viewBox="0 0 32 32"><g fill="none" stroke="#277C76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="10" ry="4"/><path d="M6 7v17c0 5 20 5 20 0V7M6 15c0 5 20 5 20 0"/></g></svg>
+<svg x="919" y="384" width="31" height="31" viewBox="0 0 32 32"><g fill="none" stroke="#39659C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="18" height="14" rx="2"/><path d="M11 13V9a5 5 0 0 1 10 0v4m-5 5v4"/></g></svg>
+<text x="45" y="63.39" text-anchor="start" fill="#171717" font-size="33" font-weight="700">RUNOFF</text>
+<text x="46" y="89.12" text-anchor="start" fill="#171717" font-size="14" font-weight="400">Arquitectura de la demo y registro de tráfico</text>
+<text x="853" y="45.62" text-anchor="start" fill="#171717" font-size="14" font-weight="700">LEYENDA</text>
+<text x="894" y="66.46" text-anchor="start" fill="#171717" font-size="12" font-weight="400">Petición web</text>
+<text x="1020" y="66.46" text-anchor="start" fill="#171717" font-size="12" font-weight="400">Despliegue</text>
+<text x="894" y="89.46" text-anchor="start" fill="#171717" font-size="12" font-weight="400">Escritura en KV</text>
+<text x="1020" y="89.46" text-anchor="start" fill="#171717" font-size="12" font-weight="400">Lectura</text>
+<text x="44" y="153.62" text-anchor="start" fill="#171717" font-size="14" font-weight="700">DESPLIEGUE</text>
+<text x="311" y="153.62" text-anchor="start" fill="#171717" font-size="14" font-weight="700">DEMO PÚBLICA</text>
+<text x="311" y="348.62" text-anchor="start" fill="#171717" font-size="14" font-weight="700">REGISTRO Y CONSULTA</text>
+<text x="99" y="202.94" text-anchor="start" fill="#171717" font-size="18" font-weight="700">GitHub</text>
+<text x="99" y="223.46" text-anchor="start" fill="#171717" font-size="12" font-weight="400">Repositorio de origen</text>
+<text x="145" y="250.13" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">main</text>
+<text x="367" y="202.94" text-anchor="start" fill="#171717" font-size="18" font-weight="700">Cloudflare Pages</text>
+<text x="367" y="223.46" text-anchor="start" fill="#171717" font-size="12" font-weight="400">Sirve la web estática</text>
+<text x="431" y="250.13" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">runoff.pages.dev</text>
+<text x="716" y="202.94" text-anchor="start" fill="#171717" font-size="18" font-weight="700">Editor RUNOFF</text>
+<text x="716" y="223.46" text-anchor="start" fill="#171717" font-size="12" font-weight="400">Comandos y vista previa en directo</text>
+<text x="367" y="400.94" text-anchor="start" fill="#171717" font-size="18" font-weight="700">Pages Function</text>
+<text x="367" y="421.46" text-anchor="start" fill="#171717" font-size="12" font-weight="400">Registro de peticiones</text>
+<text x="706" y="400.28" text-anchor="start" fill="#171717" font-size="16" font-weight="700">Workers KV</text>
+<text x="706" y="421.13" text-anchor="start" fill="#171717" font-size="11" font-weight="400">Almacén de registros</text>
+<text x="959" y="400.28" text-anchor="start" fill="#171717" font-size="16" font-weight="700">Consulta admin</text>
+<text x="959" y="421.13" text-anchor="start" fill="#171717" font-size="11" font-weight="400">Filtrado y resumen</text>
+<text x="998.5" y="448.13" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">ACCESO PROTEGIDO</text>
+</g></svg>
